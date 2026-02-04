@@ -1,0 +1,80 @@
+<view class="container chat-container">
+  <!-- 咨询须知提示 -->
+  <view wx:if="{{showNotice}}" class="notice-bar flex-between padding-sm bg-orange-light">
+    <view class="notice-content font-22 text-orange">
+      极速咨询：系统将根据病情智能匹配医生，3分钟极速接诊。
+    </view>
+    <text class="close-icon" bindtap="closeNotice">×</text>
+  </view>
+
+  <!-- 聊天内容区 -->
+  <scroll-view class="chat-list" scroll-y scroll-into-view="{{lastMessageId}}" scroll-with-animation enhanced show-scrollbar="{{false}}" scroll-anchoring>
+    <view wx:for="{{messages}}" wx:key="id" id="msg-{{item.id}}" class="message-item {{item.role}}">
+      <!-- 时间显示 -->
+      <view wx:if="{{item.showTime}}" class="message-time text-grey font-22 text-center">{{item.time}}</view>
+      
+      <view class="message-content-wrapper flex">
+        <!-- 助手/医生头像 -->
+        <image wx:if="{{item.role !== 'patient'}}" class="chat-avatar" src="{{item.avatar}}"></image>
+        
+        <!-- 消息气泡 -->
+        <view class="message-bubble">
+          <!-- 文字内容 -->
+          <text wx:if="{{item.type === 'text'}}" selectable>{{item.content}}</text>
+          
+          <!-- 系统引导卡片 (含支付) -->
+          <view wx:if="{{item.type === 'guide'}}" class="guide-card">
+            <view class="guide-title text-bold">{{item.title}}</view>
+            <view class="guide-list margin-top-xs">
+              <view wx:for="{{item.list}}" wx:for-item="listItem" wx:key="*this" class="guide-item flex">
+                <text class="dot">•</text>
+                <text class="font-24">{{listItem}}</text>
+              </view>
+            </view>
+            <view wx:if="{{item.showPay}}" class="pay-section margin-top">
+              <view class="pay-price flex-between">
+                <text class="font-26">咨询费用</text>
+                <text class="price text-bold">￥18.90</text>
+              </view>
+              <button class="pay-btn margin-top-sm" bindtap="handlePay" disabled="{{item.isPaid}}">
+                {{item.isPaid ? '已支付' : '去支付并开启咨询'}}
+              </button>
+            </view>
+          </view>
+
+          <!-- 图片内容 -->
+          <image wx:if="{{item.type === 'image'}}" src="{{item.content}}" mode="widthFix" class="chat-img" bindtap="previewImage" data-url="{{item.content}}"></image>
+        </view>
+
+        <!-- 患者头像 -->
+        <image wx:if="{{item.role === 'patient'}}" class="chat-avatar" src="{{userInfo.avatar || 'https://img.js.design/assets/img/65a8e0f6f0c8a6f8f5f3e5f1.png'}}"></image>
+      </view>
+    </view>
+    <!-- 占位底部，确保不被输入框遮挡 -->
+    <view id="bottom-pad" style="height: 160rpx;"></view>
+  </scroll-view>
+
+  <!-- 底部输入栏 -->
+  <view wx:if="{{!hasShownGuide || isPaid}}" class="input-bar bg-white flex align-center" style="bottom: {{keyboardHeight}}px">
+    <view class="upload-btn flex-center" bindtap="uploadImage">
+      <image src="https://img.js.design/assets/img/65a8e0f6f0c8a6f8f5f3e5f1.png" mode="aspectFit"></image>
+    </view>
+    
+    <!-- 年龄选择器 -->
+    <picker wx:if="{{consultStep === 2}}" mode="selector" range="{{ageRange}}" bindchange="onAgeChange" class="chat-input-picker flex-center">
+      <text class="{{consultData.age ? 'text-black' : 'text-grey'}}">{{consultData.age || '请选择患者年龄'}}</text>
+    </picker>
+    
+    <!-- 性别选择器 -->
+    <picker wx:elif="{{consultStep === 3}}" mode="selector" range="{{genderRange}}" bindchange="onGenderChange" class="chat-input-picker flex-center">
+      <text class="{{consultData.gender ? 'text-black' : 'text-grey'}}">{{consultData.gender || '请选择患者性别'}}</text>
+    </picker>
+
+    <!-- 普通输入框 -->
+    <textarea wx:else class="chat-input" placeholder="请详细描述您的病情..." value="{{inputValue}}" bindinput="onInput" auto-height fixed cursor-spacing="20" show-confirm-bar="{{false}}" />
+    
+    <view class="send-btn flex-center {{inputValue || (consultStep === 2 && consultData.age) || (consultStep === 3 && consultData.gender) ? 'active' : ''}}" bindtap="sendMessage">
+      <text>发送</text>
+    </view>
+  </view>
+</view>

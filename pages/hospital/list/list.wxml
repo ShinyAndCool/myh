@@ -1,0 +1,29 @@
+<!--pages/hospital/list/list.wxml-->
+<view class="container">
+  <!-- 筛选按钮优化 -->
+  <view class="filter-buttons bg-white padding flex-between">
+    <view class="filter-btn flex-center" bindtap="goToDeptSelect">
+      <text class="text-bold">{{selectedDeptName || '全部科室'}}</text>
+      <text class="arrow">▼</text>
+    </view>
+    <view class="filter-btn flex-center" bindtap="goToRegionSelect">
+      <text class="text-bold">{{selectedRegion || '全部地区'}}</text>
+      <text class="arrow">▼</text>
+    </view>
+  </view>
+
+  <!-- 医院列表 -->
+  <view class="hospital-list padding">
+    <view wx:for="{{filteredHospitals}}" wx:key="id" class="hospital-item flex bg-white padding margin-bottom" bindtap="goToHospitalDetail" data-id="{{item.id}}">
+      <image class="hospital-img" src="{{item.image}}" mode="aspectFill"></image>
+      <view class="hospital-info flex-column">
+        <text class="hospital-name text-bold">{{item.name}}</text>
+        <view class="hospital-tags flex margin-top-xs">
+          <text class="tag level-tag">{{item.level}}</text>
+          <text class="tag type-tag">{{item.type}}</text>
+        </view>
+        <text class="hospital-address text-grey text-ellipsis margin-top-xs">{{item.address}}</text>
+      </view>
+    </view>
+  </view>
+</view>

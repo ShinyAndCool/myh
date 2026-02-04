@@ -1,0 +1,65 @@
+/* pages/hospital/list/list.wxss */
+.filter-buttons {
+  border-bottom: 1rpx solid #eee;
+  padding: 20rpx 30rpx;
+}
+
+.filter-btn {
+  flex: 1;
+  height: 80rpx;
+  background-color: #f8f8f8;
+  border-radius: 10rpx;
+  margin: 0 10rpx;
+  font-size: 30rpx;
+}
+
+.arrow {
+  font-size: 16rpx;
+  margin-left: 10rpx;
+  color: #999;
+}
+
+.hospital-item {
+  border-radius: 20rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.06);
+  margin-bottom: 30rpx;
+}
+
+.hospital-img {
+  width: 200rpx;
+  height: 150rpx;
+  border-radius: 12rpx;
+  margin-right: 24rpx;
+}
+
+.hospital-info {
+  flex: 1;
+  justify-content: center;
+}
+
+.hospital-name {
+  font-size: 32rpx;
+}
+
+.level-tag {
+  color: #ff9500;
+  background-color: #fff7e6;
+  border: 1rpx solid #ffe7ba;
+}
+
+.type-tag {
+  color: #007aff;
+  background-color: #e6f2ff;
+  border: 1rpx solid #b3d7ff;
+  margin-left: 10rpx;
+}
+
+.tag {
+  font-size: 22rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 6rpx;
+}
+
+.hospital-address {
+  font-size: 24rpx;
+}

@@ -1,0 +1,46 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/me/me",
+    "pages/hospital/list/list",
+    "pages/hospital/dept-select/dept-select",
+    "pages/hospital/detail/detail",
+    "pages/doctor/list/list",
+    "pages/doctor/detail/detail",
+    "pages/region/select/select",
+    "pages/appointment/records/records",
+    "pages/patient/list/list",
+    "pages/patient/edit/edit",
+    "pages/login/login",
+    "pages/consult/chat/chat",
+    "pages/search/search",
+    "pages/article/detail/detail"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#fff",
+    "navigationBarTitleText": "预约挂号",
+    "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "color": "#999",
+    "selectedColor": "#007aff",
+    "backgroundColor": "#fff",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/tabbar/home.png",
+        "selectedIconPath": "images/tabbar/home_active.png"
+      },
+      {
+        "pagePath": "pages/me/me",
+        "text": "我",
+        "iconPath": "images/tabbar/me.png",
+        "selectedIconPath": "images/tabbar/me_active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

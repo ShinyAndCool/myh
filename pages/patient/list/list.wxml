@@ -1,0 +1,25 @@
+<!--pages/patient/list/list.wxml-->
+<view class="container">
+  <view class="patient-list padding">
+    <view wx:for="{{patients}}" wx:key="id" class="patient-card bg-white padding margin-bottom" bindtap="onPatientSelect" data-id="{{item.id}}">
+      <view class="patient-main flex-between">
+        <view class="patient-info-left flex align-center">
+          <text class="patient-name text-bold">{{item.name}}</text>
+          <text class="patient-gender text-grey margin-left-sm">{{item.gender}}</text>
+          <text class="patient-age text-grey margin-left-sm">{{item.age}}岁</text>
+          <view wx:if="{{item.isDefault}}" class="default-tag margin-left-sm">默认</view>
+        </view>
+        <view class="edit-icon-box" catchtap="editPatient" data-id="{{item.id}}">
+          <text class="primary-color font-26">编辑</text>
+        </view>
+      </view>
+      <view class="patient-detail margin-top-sm">
+        <text class="id-card text-grey">身份证：{{item.idCard}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="footer padding">
+    <button class="add-btn bg-primary text-white" bindtap="addPatient">添加就诊人</button>
+  </view>
+</view>

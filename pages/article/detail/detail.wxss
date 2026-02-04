@@ -1,0 +1,108 @@
+/* pages/article/detail/detail.wxss */
+.container {
+  min-height: 100vh;
+  background-color: #fff;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* 封面图 */
+.cover-image {
+  width: 100%;
+  height: 400rpx;
+  background-color: #f5f5f5;
+}
+
+/* 文章内容区 */
+.article-wrap {
+  padding: 40rpx 32rpx;
+  margin-top: -40rpx;
+  background-color: #fff;
+  border-radius: 32rpx 32rpx 0 0;
+  position: relative;
+}
+
+/* 标题 */
+.article-title {
+  font-size: 44rpx;
+  font-weight: bold;
+  color: #1a1a1a;
+  line-height: 1.4;
+  margin-bottom: 32rpx;
+}
+
+/* 作者卡片 */
+.author-card {
+  display: flex;
+  align-items: center;
+  padding: 24rpx;
+  background-color: #f8f9fa;
+  border-radius: 16rpx;
+  margin-bottom: 40rpx;
+}
+
+.author-avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  margin-right: 20rpx;
+  background-color: #eee;
+}
+
+.author-info {
+  flex: 1;
+}
+
+.author-name {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 4rpx;
+}
+
+.author-title {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.publish-date {
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* 文章正文 */
+.article-body {
+  font-size: 32rpx;
+  color: #333;
+  line-height: 1.9;
+  text-align: justify;
+}
+
+.article-body rich-text {
+  display: block;
+}
+
+/* 底部信息 */
+.article-footer {
+  margin-top: 60rpx;
+  padding-top: 30rpx;
+  border-top: 1rpx solid #f0f0f0;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.footer-item {
+  display: flex;
+  align-items: center;
+}
+
+.footer-label {
+  font-size: 26rpx;
+  color: #999;
+  margin-right: 8rpx;
+}
+
+.footer-value {
+  font-size: 26rpx;
+  color: #666;
+  font-weight: 500;
+}

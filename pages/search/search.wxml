@@ -1,0 +1,97 @@
+<view class="container">
+  <!-- 搜索栏 -->
+  <view class="search-header bg-white">
+    <view class="search-input-wrap flex-center">
+      <icon type="search" size="16" color="#999"></icon>
+      <input 
+        class="search-input" 
+        type="text" 
+        placeholder="搜索医院/医生" 
+        value="{{keyword}}"  
+        focus="{{true}}"
+        bindinput="onInput"
+        bindconfirm="onSearch"
+      />
+      <view class="clear-wrap" wx:if="{{keyword}}" bindtap="onClear">
+        <icon type="clear" size="16" color="#ccc"></icon>
+      </view>
+    </view>
+    <view class="search-btn-wrap" bindtap="onSearch">
+      <text class="search-btn-text">搜索</text>
+    </view>
+  </view>
+
+  <!-- 初始状态：搜索历史和热门搜索 -->
+  <view class="search-default-content" wx:if="{{!keyword && results.length === 0}}">
+    <!-- 搜索历史 -->
+    <view class="search-section" wx:if="{{searchHistory.length > 0}}">
+      <view class="section-header flex-between">
+        <text class="section-title text-bold">搜索历史</text>
+        <view class="delete-icon-wrap" bindtap="clearHistory">
+          <icon type="cancel" size="14" color="#999"></icon>
+        </view>
+      </view>
+      <view class="tag-container flex">
+        <view 
+          wx:for="{{searchHistory}}" 
+          wx:key="*this" 
+          class="search-tag" 
+          bindtap="onTagClick" 
+          data-keyword="{{item}}"
+        >{{item}}</view>
+      </view>
+    </view>
+
+    <!-- 热门搜索 -->
+    <view class="search-section">
+      <view class="section-header">
+        <text class="section-title text-bold">热门搜索</text>
+      </view>
+      <view class="tag-container flex">
+        <view 
+          wx:for="{{hotSearches}}" 
+          wx:key="*this" 
+          class="search-tag hot-tag" 
+          bindtap="onTagClick" 
+          data-keyword="{{item}}"
+        >
+          <text class="hot-index {{index < 3 ? 'top-three' : ''}}">{{index + 1}}</text>
+          <text>{{item}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 搜索结果 -->
+  <scroll-view scroll-y class="result-list" wx:if="{{results.length > 0}}">
+    <view 
+      wx:for="{{results}}" 
+      wx:key="id" 
+      class="result-item bg-white padding flex" 
+      bindtap="onItemClick" 
+      data-item="{{item}}"
+    >
+      <image class="item-img" src="{{item.image || item.avatar}}" mode="aspectFill"></image>
+      <view class="item-info flex-column">
+        <view class="flex-between">
+          <text class="item-name text-bold">{{item.name}}</text>
+          <text class="item-type text-grey font-24">{{item.searchType === 'hospital' ? '医院' : '医生'}}</text>
+        </view>
+        <view class="flex margin-top-xs" wx:if="{{item.searchType === 'hospital'}}">
+          <text class="tag level-tag">{{item.level}}</text>
+          <text class="tag type-tag">{{item.type}}</text>
+        </view>
+        <view class="flex margin-top-xs" wx:else>
+          <text class="text-grey font-24">{{item.hospitalName}} | {{item.deptName}}</text>
+        </view>
+        <text class="item-desc text-grey margin-top-xs text-ellipsis">{{item.address || item.goodAt}}</text>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 无结果 -->
+  <view class="empty-state" wx:if="{{keyword && results.length === 0 && !loading}}">
+    <image class="empty-img" src="https://ms.static.mingyihui.net/images/miniprogram/search_blank.png" mode="aspectFit"></image>
+    <text class="empty-text">未找到相关结果</text>
+  </view>
+</view>

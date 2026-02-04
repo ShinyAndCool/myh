@@ -1,0 +1,110 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+  <!-- 全屏加载动画 -->
+  <view class="loading-container" wx:if="{{isLoading}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">正在加载...</text>
+  </view>
+
+  <block wx:else>
+    <!-- 顶部搜索和定位 -->
+  <view class="header bg-white padding-sm flex-between">
+    <view class="location flex-center" bindtap="goToRegionSelect">
+      <text class="location-text">{{currentRegion}}</text>
+      <text class="arrow-down">▼</text>
+    </view>
+    <view class="search-bar flex-center" bindtap="goToSearch">
+      <icon type="search" size="14" color="#999"></icon>
+      <text class="search-placeholder">搜索医院/医生</text>
+    </view>
+  </view>
+
+  <!-- 轮播图 -->
+  <swiper class="banner margin-top-sm" indicator-dots autoplay circular indicator-active-color="#007aff">
+    <swiper-item wx:for="{{banners}}" wx:key="id">
+      <image src="{{item.image}}" mode="aspectFill" class="banner-image"></image>
+    </swiper-item>
+  </swiper>
+
+  <!-- 公告栏 -->
+  <view class="notice-bar flex-center padding-lr bg-white">
+    <text class="notice-tag">公告</text>
+    <swiper class="notice-swiper" vertical autoplay circular interval="3000">
+      <swiper-item wx:for="{{notices}}" wx:key="*this">
+        <text class="notice-text text-ellipsis">{{item}}</text>
+      </swiper-item>
+    </swiper>
+  </view>
+
+  <!-- 核心菜单 -->
+  <view class="menu-card bg-white margin-top-sm flex">
+    <view wx:for="{{mainMenu}}" wx:key="id" class="menu-item flex-center" bindtap="onMenuClick" data-url="{{item.url}}">
+      <view class="menu-icon-wrap {{item.bgClass}}">
+        <image class="menu-icon" src="{{item.icon}}"></image>
+      </view>
+      <view class="menu-info flex-column">
+        <text class="menu-name">{{item.name}}</text>
+        <text class="menu-desc">{{item.desc}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 快捷挂号科室入口 -->
+  <view class="section-card bg-white margin-top-sm">
+    <view class="section-header flex-between">
+      <text class="section-title">快捷挂号</text>
+    </view>
+    <view class="dept-grid">
+      <view wx:for="{{departments}}" wx:key="id" class="dept-item flex-center flex-column" bindtap="onDeptClick" data-id="{{item.id}}">
+        <view class="dept-icon-wrap" style="background-color: {{item.color}}">
+          <image src="{{item.icon}}" mode="aspectFit" class="dept-icon"></image>
+        </view>
+        <text class="dept-name">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 推荐医院 -->
+  <view class="section-card bg-white margin-top-sm">
+    <view class="section-header flex-between">
+      <text class="section-title">推荐医院</text>
+    </view>
+    <view class="hospital-list">
+      <view wx:for="{{recommendHospitals}}" wx:key="id" class="hospital-item flex" bindtap="goToHospitalDetail" data-id="{{item.id}}">
+        <image class="hospital-img" src="{{item.image}}" mode="aspectFill"></image>
+        <view class="hospital-info flex-column">
+          <view class="flex-between">
+            <text class="hospital-name text-bold">{{item.name}}</text>
+          </view>
+          <view class="flex margin-top-xs">
+            <text class="tag level-tag">{{item.level}}</text>
+            <text class="tag type-tag">{{item.type}}</text>
+          </view>
+          <text class="hospital-address text-grey margin-top-xs text-ellipsis">{{item.address}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 专家观点 -->
+  <view class="section-card bg-white margin-top-sm">
+    <view class="section-header flex-between">
+      <text class="section-title">专家观点</text>
+    </view>
+    <view class="article-list">
+      <view wx:for="{{expertArticles}}" wx:key="id" class="article-item" bindtap="goToArticleDetail" data-id="{{item.id}}">
+        <image class="article-cover" src="{{item.image}}" mode="aspectFill"></image>
+        <view class="article-content">
+          <text class="article-title text-bold">{{item.title}}</text>
+          <text class="article-desc text-grey">{{item.desc}}</text>
+          <view class="article-meta">
+            <image class="author-avatar-sm" src="{{item.avatar}}" mode="aspectFill"></image>
+            <text class="author-name-sm">{{item.author}}</text>
+            <text class="view-count">{{item.views}}阅读</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+  </block>
+</view>

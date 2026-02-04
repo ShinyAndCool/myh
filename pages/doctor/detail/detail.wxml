@@ -1,0 +1,84 @@
+<!--pages/doctor/detail/detail.wxml-->
+<view class="container">
+  <!-- 医生基本信息 -->
+  <view class="doctor-card bg-white margin-top padding flex">
+    <image class="doctor-avatar" src="{{doctor.avatar}}" mode="aspectFill"></image>
+    <view class="doctor-info flex-column">
+      <view class="flex-between align-end">
+        <text class="doctor-name text-bold">{{doctor.name}}</text>
+        <text class="doctor-title text-grey">{{doctor.title}}</text>
+      </view>
+      <view class="doctor-tags flex margin-top-sm">
+        <text class="tag-sm">{{doctor.deptName}}</text>
+        <text class="tag-sm">从业20年</text>
+      </view>
+      <text class="doctor-intro-short text-grey margin-top-sm">{{doctor.goodAt}}</text>
+    </view>
+  </view>
+
+  <view class="intro-section bg-white margin-top padding">
+    <view class="section-title text-bold">医生简介</view>
+    <view class="intro-content text-grey margin-top-sm">{{doctor.intro}}</view>
+  </view>
+
+  <!-- 执业医院 -->
+  <view class="practice-hospitals bg-white margin-top padding">
+    <view class="section-title text-bold">执业医院</view>
+    <view class="hospital-list margin-top">
+      <view wx:for="{{doctor.hospitals}}" wx:key="id" class="hospital-item flex-between padding border-bottom {{selectedHospitalId == item.id ? 'hospital-active' : ''}}" bindtap="selectHospital" data-id="{{item.id}}">
+        <text>{{item.name}}</text>
+        <view wx:if="{{item.hasSource}}" class="source-tag bg-primary-light primary-color">有号</view>
+        <view wx:else class="source-tag bg-grey-light text-grey">无号</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 号源管理 -->
+  <view class="source-section bg-white margin-top padding">
+    <view class="dept-selector flex-between border-bottom-dashed padding-bottom-sm">
+      <view class="flex-center">
+        <text class="text-grey font-26">当前科室：</text>
+        <text class="primary-color text-bold font-26">{{doctor.deptName}}</text>
+      </view>
+      <view class="selected-patient flex-center" bindtap="goToSelectPatient">
+        <text>{{selectedPatient ? '就诊人：' + selectedPatient.name : '选择就诊人 >'}}</text>
+      </view>
+    </view>
+
+    <view class="section-title text-bold margin-top">号源日期</view>
+    
+    <block wx:if="{{hospitalSources.length > 0}}">
+      <scroll-view class="date-scroll margin-top-sm" scroll-x enable-flex enhanced show-scrollbar="{{false}}">
+        <view wx:for="{{hospitalSources}}" wx:key="date" class="date-item {{selectedDate == item.date ? 'active' : ''}} {{!(item.morning || item.afternoon || item.night) ? 'date-full' : ''}}" bindtap="selectDate" data-date="{{item.date}}">
+          <view class="date-text">{{item.date}}</view>
+          <view class="source-status">{{(item.morning || item.afternoon || item.night) ? '有号' : '约满'}}</view>
+        </view>
+      </scroll-view>
+
+      <view class="time-slots margin-top">
+        <view class="section-title text-bold">预约时间段</view>
+        <view class="slot-list flex">
+          <view class="slot-item {{currentSource.morning ? 'available' : 'disabled'}}" bindtap="reserve" data-period="上午">
+            <text>上午</text>
+            <text class="slot-status">{{currentSource.morning ? '预约' : '约满'}}</text>
+          </view>
+          <view class="slot-item {{currentSource.afternoon ? 'available' : 'disabled'}}" bindtap="reserve" data-period="下午">
+            <text>下午</text>
+            <text class="slot-status">{{currentSource.afternoon ? '预约' : '约满'}}</text>
+          </view>
+          <view class="slot-item {{currentSource.night ? 'available' : 'disabled'}}" bindtap="reserve" data-period="晚上">
+            <text>晚上</text>
+            <text class="slot-status">{{currentSource.night ? '预约' : '约满'}}</text>
+          </view>
+        </view>
+      </view>
+    </block>
+
+    <view wx:else class="empty-source flex-center flex-column margin-top">
+      <view class="empty-icon flex-center">
+        <text>!</text>
+      </view>
+      <text class="text-grey margin-top-sm">该医生在该医院暂无排班号源</text>
+    </view>
+  </view>
+</view>

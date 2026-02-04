@@ -1,0 +1,20 @@
+<!--pages/appointment/records/records.wxml-->
+<view class="container">
+  <view wx:if="{{records.length > 0}}" class="record-list padding">
+    <view wx:for="{{records}}" wx:key="id" class="record-item bg-white padding margin-bottom">
+      <view class="flex-between">
+        <text class="doctor-name text-bold">{{item.doctorName}}</text>
+        <text class="status primary-color">{{item.status}}</text>
+      </view>
+      <view class="doctor-title text-grey margin-top">{{item.doctorTitle}} | {{item.deptName}}</view>
+      <view class="hospital-name text-grey margin-top">{{item.hospitalName}}</view>
+      <view class="patient-name margin-top">就诊人：{{item.patientName}}</view>
+      <view class="appointment-time margin-top">
+        预约时间：{{item.date}} {{item.period}}
+      </view>
+    </view>
+  </view>
+  <view wx:else class="empty-state flex-center flex-column">
+    <text class="text-grey">暂无预约记录</text>
+  </view>
+</view>

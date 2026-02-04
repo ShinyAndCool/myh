@@ -1,0 +1,126 @@
+<!--pages/me/me.wxml-->
+<view class="container me-container">
+  <!-- 顶部背景 -->
+  <view class="me-header">
+    <view class="header-bg-circle"></view>
+    <!-- 已登录状态 -->
+    <view wx:if="{{isLogin}}" class="user-card flex-center">
+      <view class="avatar-wrap">
+        <image class="avatar" src="{{userInfo.avatar}}" mode="aspectFill"></image>
+      </view>
+      <view class="user-info flex-column justify-center">
+        <view class="nickname-wrap flex-center">
+          <text class="nickname text-bold">{{userInfo.nickname}}</text>
+        </view>
+        <view class="phone-wrap flex-center">
+          <image class="phone-icon" src="https://img.js.design/assets/img/65a8e0f6f0c8a6f8f5f3e5f1.png" mode="aspectFit"></image>
+          <text class="user-phone">{{maskedPhone}}</text>
+        </view>
+      </view>
+    </view>
+    <!-- 未登录状态 -->
+    <view wx:else class="user-card flex-center" bindtap="goToLogin">
+      <view class="avatar-wrap">
+        <view class="avatar-placeholder flex-center">
+          <image class="avatar-none" src="https://img.js.design/assets/img/65a8e0f6f0c8a6f8f5f3e5f1.png" mode="aspectFit"></image>
+        </view>
+      </view>
+      <view class="user-info flex-column justify-center">
+        <text class="nickname text-bold">点击登录/注册</text>
+        <text class="user-desc">登录开启专属健康档案</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 数据概览卡片 -->
+  <view class="stats-card flex bg-white">
+    <view class="stats-item flex-center flex-column" bindtap="goToRecords">
+      <text class="stats-num primary-color">{{appointmentCount || 0}}</text>
+      <text class="stats-label text-grey">挂号记录</text>
+    </view>
+    <view class="stats-divider"></view>
+    <view class="stats-item flex-center flex-column" bindtap="goToConsultRecords">
+      <text class="stats-num text-green">{{consultCount || 0}}</text>
+      <text class="stats-label text-grey">咨询记录</text>
+    </view>
+    <view class="stats-divider"></view>
+    <view class="stats-item flex-center flex-column" bindtap="goToPatients">
+      <text class="stats-num text-orange">{{patientCount || 0}}</text>
+      <text class="stats-label text-grey">就诊人</text>
+    </view>
+  </view>
+
+  <!-- 核心医疗服务 -->
+  <view class="section-title margin-top-lg padding-lr text-bold">我的服务</view>
+  <view class="menu-card bg-white margin-top-sm">
+    <view class="menu-item padding flex-between border-bottom" bindtap="goToRecords">
+      <view class="flex-center">
+        <view class="menu-icon flex-center bg-blue-light">
+          <image src="https://img.js.design/assets/img/65a8e0f6f0c8a6f8f5f3e5f1.png" mode="aspectFit"></image>
+        </view>
+        <text>我的挂号</text>
+      </view>
+      <text class="arrow text-grey">></text>
+    </view>
+    
+    <view class="menu-item padding flex-between border-bottom" bindtap="goToConsultRecords">
+      <view class="flex-center">
+        <view class="menu-icon flex-center bg-green-light">
+          <image src="https://img.js.design/assets/img/65a8e0f6f0c8a6f8f5f3e5f1.png" mode="aspectFit"></image>
+        </view>
+        <text>我的咨询</text>
+      </view>
+      <text class="arrow text-grey">></text>
+    </view>
+
+    <view class="menu-item padding flex-between border-bottom" bindtap="goToPatients">
+      <view class="flex-center">
+        <view class="menu-icon flex-center bg-cyan-light">
+          <image src="https://img.js.design/assets/img/65a8e0f6f0c8a6f8f5f3e5f1.png" mode="aspectFit"></image>
+        </view>
+        <text>家庭成员管理</text>
+      </view>
+      <text class="arrow text-grey">></text>
+    </view>
+
+    <view class="menu-item padding flex-between">
+      <view class="flex-center">
+        <view class="menu-icon flex-center bg-orange-light">
+          <image src="https://img.js.design/assets/img/65a8e0f6f0c8a6f8f5f3e5f1.png" mode="aspectFit"></image>
+        </view>
+        <text>我的收藏</text>
+      </view>
+      <text class="arrow text-grey">></text>
+    </view>
+  </view>
+
+  <!-- 其他功能 -->
+  <view class="menu-card bg-white margin-top-sm">
+    <view class="menu-item padding flex-between border-bottom">
+      <view class="flex-center">
+        <view class="menu-icon flex-center bg-purple-light">
+          <image src="https://img.js.design/assets/img/65a8e0f6f0c8a6f8f5f3e5f1.png" mode="aspectFit"></image>
+        </view>
+        <text>设置</text>
+      </view>
+      <text class="arrow text-grey">></text>
+    </view>
+    <view class="menu-item padding flex-between">
+      <view class="flex-center">
+        <view class="menu-icon flex-center bg-grey-light">
+          <image src="https://img.js.design/assets/img/65a8e0f6f0c8a6f8f5f3e5f1.png" mode="aspectFit"></image>
+        </view>
+        <text>关于我们</text>
+      </view>
+      <text class="arrow text-grey">></text>
+    </view>
+  </view>
+
+  <view wx:if="{{isLogin}}" class="logout-btn margin-top flex-center bg-white padding" bindtap="handleLogout">
+    <text class="text-red">退出登录</text>
+  </view>
+  
+  <view class="version-info text-center margin-top text-grey font-24 padding-bottom">
+    <text>当前版本 v1.0.0</text>
+  </view>
+</view>

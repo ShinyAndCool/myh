@@ -1,0 +1,20 @@
+/* pages/appointment/records/records.wxss */
+.record-item {
+  border-radius: 15rpx;
+}
+
+.doctor-name {
+  font-size: 32rpx;
+}
+
+.status {
+  font-size: 26rpx;
+}
+
+.appointment-time {
+  font-size: 26rpx;
+}
+
+.empty-state {
+  height: 80vh;
+}

@@ -1,0 +1,55 @@
+/* pages/patient/edit/edit.wxss */
+.form-item {
+  padding: 30rpx 0;
+  font-size: 30rpx;
+}
+
+.label {
+  width: 240rpx;
+}
+
+.form-item input {
+  flex: 1;
+  text-align: right;
+}
+
+.margin-top {
+  margin-top: 24rpx;
+}
+
+.flex-column {
+  flex-direction: column;
+}
+
+.btn-group {
+  margin-top: 60rpx;
+}
+
+.save-btn {
+  width: 100% !important;
+  height: 90rpx;
+  border-radius: 45rpx;
+  font-size: 32rpx;
+  font-weight: normal;
+  background-color: #007aff !important;
+  border: 2rpx solid #007aff;
+}
+
+.delete-btn {
+  width: 100% !important;
+  height: 90rpx;
+  border-radius: 45rpx;
+  font-size: 32rpx;
+  font-weight: normal;
+  background-color: #fff !important;
+  color: #ff4d4f !important;
+  border: 2rpx solid #ff4d4f;
+}
+
+.border-bottom {
+  border-bottom: 1rpx solid #eee;
+}
+
+.text-white {
+  color: #fff;
+}

@@ -1,0 +1,245 @@
+.chat-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background-color: #f5f6fa;
+}
+
+.notice-bar {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  z-index: 10;
+  box-sizing: border-box;
+}
+
+.bg-orange-light {
+  background-color: #fff7e6;
+}
+
+.text-orange {
+  color: #ff9500;
+}
+
+.padding-sm {
+  padding: 15rpx 30rpx;
+}
+
+.chat-list {
+  flex: 1;
+  width: 100%;
+  height: 0;
+  padding: 30rpx 30rpx 40rpx; /* 增加侧边和底部留白 */
+  box-sizing: border-box;
+}
+
+.message-item {
+  margin-bottom: 40rpx;
+}
+
+.message-time {
+  margin: 30rpx 0;
+  display: block;
+  text-align: center;
+}
+
+.message-content-wrapper {
+  align-items: flex-start;
+}
+
+.chat-avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 10rpx;
+  flex-shrink: 0;
+}
+
+.message-bubble {
+  max-width: 70%;
+  padding: 20rpx 24rpx;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  line-height: 1.5;
+  word-break: break-all;
+  position: relative;
+}
+
+/* 助手/系统消息 */
+.assistant .message-bubble, .doctor .message-bubble {
+  background-color: #fff;
+  color: #333;
+  margin-left: 24rpx;
+}
+
+.assistant .message-bubble::before, .doctor .message-bubble::before {
+  content: '';
+  position: absolute;
+  left: -12rpx;
+  top: 24rpx;
+  width: 0;
+  height: 0;
+  border-top: 10rpx solid transparent;
+  border-bottom: 10rpx solid transparent;
+  border-right: 14rpx solid #fff;
+}
+
+/* 患者消息 */
+.patient .message-content-wrapper {
+  justify-content: flex-end;
+}
+
+.patient .message-bubble {
+  background-color: #007aff;
+  color: #fff;
+  margin-right: 24rpx;
+}
+
+.patient .message-bubble::after {
+  content: '';
+  position: absolute;
+  right: -12rpx;
+  top: 24rpx;
+  width: 0;
+  height: 0;
+  border-top: 10rpx solid transparent;
+  border-bottom: 10rpx solid transparent;
+  border-left: 14rpx solid #007aff;
+}
+
+/* 引导卡片样式 */
+.guide-card {
+  width: 480rpx;
+}
+
+.guide-item {
+  margin-bottom: 8rpx;
+}
+
+.dot {
+  margin-right: 10rpx;
+  color: #007aff;
+}
+
+.pay-section {
+  border-top: 1rpx solid #eee;
+  padding-top: 20rpx;
+}
+
+.price {
+  color: #ff4d4f;
+  font-size: 32rpx;
+}
+
+.pay-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(90deg, #007aff, #4da1ff);
+  color: #fff;
+  font-size: 28rpx;
+  height: 80rpx;
+  border-radius: 40rpx;
+  border: none;
+  font-weight: 500;
+  box-shadow: 0 4rpx 12rpx rgba(0, 122, 255, 0.2);
+}
+
+.pay-btn:active {
+  opacity: 0.8;
+}
+
+.pay-btn[disabled] {
+  background: #eee !important;
+  color: #bbb !important;
+  box-shadow: none;
+}
+
+/* 图片消息 */
+.chat-img {
+  width: 100%;
+  border-radius: 8rpx;
+}
+
+/* 底部输入栏 */
+.input-bar {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  min-height: 110rpx;
+  border-top: 1rpx solid #eee;
+  padding: 10rpx 20rpx;
+  box-sizing: border-box;
+  padding-bottom: calc(10rpx + env(safe-area-inset-bottom));
+}
+
+.upload-btn {
+  width: 80rpx;
+  height: 80rpx;
+}
+
+.upload-btn image {
+  width: 50rpx;
+  height: 50rpx;
+}
+
+.chat-input {
+  flex: 1;
+  min-height: 72rpx;
+  max-height: 200rpx;
+  background-color: #f8f8f8;
+  border-radius: 36rpx;
+  padding: 18rpx 30rpx;
+  margin: 0 20rpx;
+  font-size: 28rpx;
+  box-sizing: border-box;
+  line-height: 36rpx;
+}
+
+.chat-input-picker {
+  flex: 1;
+  height: 72rpx;
+  background-color: #f8f8f8;
+  border-radius: 36rpx;
+  margin: 0 20rpx;
+  padding: 0 30rpx;
+  font-size: 28rpx;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+}
+
+.text-black {
+  color: #333;
+}
+
+.send-btn {
+  width: 120rpx;
+  height: 72rpx;
+  border-radius: 36rpx;
+  font-size: 28rpx;
+  color: #999;
+  transition: all 0.2s;
+  background-color: #f2f2f2;
+}
+
+.send-btn.active {
+  background-color: #007aff;
+  color: #fff;
+  box-shadow: 0 4rpx 10rpx rgba(0, 122, 255, 0.2);
+}
+
+.disabled-bar {
+  background-color: #fafafa !important;
+}
+
+.btn-disabled {
+  background-color: #eee !important;
+  color: #bbb !important;
+  box-shadow: none !important;
+}
+
+.margin-top-xs { margin-top: 10rpx; }
+.margin-top-sm { margin-top: 15rpx; }
+.font-22 { font-size: 22rpx; }
+.font-24 { font-size: 24rpx; }
+.font-26 { font-size: 26rpx; }

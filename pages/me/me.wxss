@@ -1,0 +1,249 @@
+/* pages/me/me.wxss */
+.me-container {
+  background-color: #f6f7f9;
+  min-height: 100vh;
+}
+
+.me-header {
+  width: 100%;
+  height: 420rpx;
+  background: linear-gradient(135deg, #4b92ff 0%, #2b77ef 100%);
+  border-bottom-left-radius: 48rpx;
+  border-bottom-right-radius: 48rpx;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 40rpx;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 装饰背景 - 增加医疗科技感线条 */
+.header-bg-circle {
+  position: absolute;
+  top: -120rpx;
+  right: -80rpx;
+  width: 440rpx;
+  height: 440rpx;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 70%);
+  pointer-events: none;
+}
+
+.header-bg-circle::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 300rpx;
+  height: 300rpx;
+  border-radius: 50%;
+  border: 2rpx solid rgba(255, 255, 255, 0.1);
+}
+
+.user-card {
+  display: flex;
+  align-items: center;
+  z-index: 1;
+  width: 100%;
+  padding: 0 50rpx;
+  box-sizing: border-box;
+  margin-top: 20rpx;
+}
+
+.avatar-wrap {
+  margin-right: 36rpx;
+  position: relative;
+}
+
+.avatar {
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 50%;
+  border: 6rpx solid rgba(255, 255, 255, 0.3);
+  background-color: #fff;
+  box-shadow: 0 8rpx 16rpx rgba(0, 78, 162, 0.15);
+}
+
+.avatar-placeholder {
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.15);
+  border: 6rpx solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+}
+
+.avatar-none {
+  width: 72rpx;
+  height: 72rpx;
+  opacity: 0.9;
+}
+
+.user-info {
+  flex: 1;
+  color: #fff;
+  height: 140rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.nickname-wrap {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.nickname {
+  font-size: 40rpx;
+  letter-spacing: 2rpx;
+  margin-right: 16rpx;
+  font-weight: 600;
+  text-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.05);
+}
+
+.phone-wrap {
+  display: flex;
+  align-items: center;
+  background-color: rgba(255, 255, 255, 0.2);
+  padding: 6rpx 20rpx;
+  border-radius: 30rpx;
+  align-self: flex-start;
+  backdrop-filter: blur(5px);
+}
+
+.phone-icon {
+  width: 26rpx;
+  height: 26rpx;
+  margin-right: 10rpx;
+  opacity: 0.9;
+}
+
+.user-phone {
+  font-size: 28rpx;
+  font-family: DINAlternate-Bold, "Helvetica Neue", Helvetica, sans-serif;
+  letter-spacing: 1rpx;
+  color: #fff;
+}
+
+.user-desc {
+  font-size: 28rpx;
+  opacity: 0.9;
+  margin-top: 8rpx;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* 覆盖旧样式 */
+.vip-tag, .vip-text {
+  display: none;
+}
+
+/* 数据概览卡片 */
+.stats-card {
+  margin: -120rpx 30rpx 0;
+  height: 180rpx;
+  border-radius: 24rpx;
+  box-shadow: 0 4rpx 24rpx rgba(0, 0, 0, 0.06);
+  position: relative;
+  z-index: 2;
+}
+
+.stats-item {
+  flex: 1;
+}
+
+.stats-num {
+  font-size: 40rpx;
+  font-weight: bold;
+  font-family: DINAlternate-Bold, "Helvetica Neue", Helvetica, sans-serif;
+}
+
+.stats-label {
+  font-size: 26rpx;
+  margin-top: 12rpx;
+  color: #666;
+}
+
+.stats-divider {
+  width: 1rpx;
+  height: 70rpx;
+  background-color: #f0f0f0;
+  align-self: center;
+}
+
+.primary-color { color: #2b77ef; }
+.text-green { color: #00b578; }
+.text-orange { color: #ff8f1f; }
+.text-red { color: #ff4d4f; }
+
+/* 菜单列表 */
+.section-title {
+  font-size: 30rpx;
+  color: #333;
+}
+
+.padding-lr {
+  padding: 0 30rpx;
+}
+
+.margin-top-lg {
+  margin-top: 40rpx;
+}
+
+.menu-card {
+  margin: 20rpx 30rpx;
+  border-radius: 24rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.02);
+}
+
+.menu-item {
+  font-size: 30rpx;
+  height: 110rpx;
+  color: #333;
+}
+
+.menu-icon {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 20rpx;
+  margin-right: 24rpx;
+}
+
+.menu-icon image {
+  width: 40rpx;
+  height: 40rpx;
+}
+
+.bg-blue-light { background-color: #e8f3ff; }
+.bg-green-light { background-color: #e6fffa; }
+.bg-cyan-light { background-color: #e6f7ff; }
+.bg-orange-light { background-color: #fff7e6; }
+.bg-purple-light { background-color: #f9f0ff; }
+.bg-grey-light { background-color: #f5f5f5; }
+
+.logout-btn {
+  margin: 40rpx 30rpx;
+  border-radius: 24rpx;
+  height: 100rpx;
+  font-weight: 500;
+}
+
+.arrow {
+  font-size: 24rpx;
+  color: #ccc;
+}
+
+.border-bottom {
+  border-bottom: 1rpx solid #f9f9f9;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.padding-bottom {
+  padding-bottom: 40rpx;
+}

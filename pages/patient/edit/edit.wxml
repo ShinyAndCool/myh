@@ -1,0 +1,42 @@
+<!--pages/patient/edit/edit.wxml-->
+<view class="container">
+  <form bindsubmit="savePatient">
+    <view class="form-list bg-white padding">
+      <view class="form-item flex-between border-bottom">
+        <text class="label">姓名</text>
+        <input name="name" placeholder="请输入姓名" value="{{patient.name}}" />
+      </view>
+      <view class="form-item flex-between border-bottom">
+        <text class="label">性别</text>
+        <radio-group name="gender" class="flex">
+          <label class="flex-center margin-left">
+            <radio value="男" checked="{{patient.gender == '男'}}" />男
+          </label>
+          <label class="flex-center margin-left">
+            <radio value="女" checked="{{patient.gender == '女'}}" />女
+          </label>
+        </radio-group>
+      </view>
+      <view class="form-item flex-between border-bottom">
+        <text class="label">年龄</text>
+        <input name="age" type="number" placeholder="请输入年龄" value="{{patient.age}}" />
+      </view>
+      <view class="form-item flex-between">
+        <text class="label">身份证号</text>
+        <input name="idCard" type="idcard" placeholder="请输入身份证号" value="{{patient.idCard}}" />
+      </view>
+    </view>
+
+    <view class="form-list bg-white margin-top padding">
+      <view class="form-item flex-between">
+        <text class="label">设为默认就诊人</text>
+        <switch name="isDefault" checked="{{patient.isDefault}}" color="#007aff" />
+      </view>
+    </view>
+
+    <view class="btn-group padding flex-column">
+      <button form-type="submit" class="save-btn bg-primary text-white flex-center">保存</button>
+      <button wx:if="{{isEdit}}" class="delete-btn margin-top flex-center" bindtap="deletePatient">删除就诊人</button>
+    </view>
+  </form>
+</view>

@@ -1,0 +1,25 @@
+<!--pages/hospital/detail/detail.wxml-->
+<view class="container">
+  <!-- 医院基本信息 -->
+  <view class="hospital-header bg-white padding">
+    <image class="hospital-img" src="{{hospital.image}}" mode="aspectFill"></image>
+    <view class="hospital-main margin-top">
+      <view class="hospital-name text-bold">{{hospital.name}}</view>
+      <view class="hospital-tags flex margin-top-sm">
+        <text class="tag level-tag">{{hospital.level}}</text>
+        <text class="tag type-tag">{{hospital.type}}</text>
+      </view>
+      <view class="hospital-intro text-grey margin-top-sm">{{hospital.intro}}</view>
+    </view>
+  </view>
+
+  <!-- 科室列表 -->
+  <view class="department-section bg-white margin-top padding">
+    <view class="section-title text-bold">选择科室</view>
+    <view class="dept-grid flex margin-top">
+      <view wx:for="{{hospitalDepartments}}" wx:key="id" class="dept-item flex-center" bindtap="goToDoctorList" data-id="{{item.id}}">
+        <view class="dept-name-box">{{item.name}}</view>
+      </view>
+    </view>
+  </view>
+</view>

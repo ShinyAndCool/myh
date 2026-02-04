@@ -1,0 +1,15 @@
+<!--pages/doctor/list/list.wxml-->
+<view class="container">
+  <view class="doctor-list padding">
+    <view wx:for="{{doctors}}" wx:key="id" class="doctor-item flex bg-white padding margin-bottom" bindtap="goToDoctorDetail" data-id="{{item.id}}">
+      <image class="doctor-avatar" src="{{item.avatar}}" mode="aspectFill"></image>
+      <view class="doctor-info flex-column">
+        <view class="flex align-center">
+          <text class="doctor-name text-bold">{{item.name}}</text>
+          <text class="doctor-title text-grey margin-left-sm">{{item.title}}</text>
+        </view>
+        <text class="doctor-goodat text-grey margin-top-sm">擅长：{{item.goodAt}}</text>
+      </view>
+    </view>
+  </view>
+</view>

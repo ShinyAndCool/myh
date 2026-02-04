@@ -1,0 +1,84 @@
+/**app.wxss**/
+.container {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  background-color: #f8f8f8;
+  min-height: 100vh;
+} 
+
+page {
+  background-color: #f8f8f8;
+  font-size: 28rpx;
+  color: #333;
+}
+
+.flex {
+  display: flex;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.flex-around {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+}
+
+.text-bold {
+  font-weight: bold;
+}
+
+.text-grey {
+  color: #999;
+}
+
+.primary-color {
+  color: #007aff;
+}
+
+.bg-white {
+  background-color: #fff;
+}
+
+.margin-top {
+  margin-top: 20rpx;
+}
+
+.margin-top-xs {
+  margin-top: 10rpx;
+}
+
+.text-ellipsis {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  overflow: hidden;
+}
+
+.padding {
+  padding: 30rpx;
+}
+
+.font-24 {
+  font-size: 24rpx;
+}
+
+.font-26 {
+  font-size: 26rpx;
+}
+
+.font-32 {
+  font-size: 32rpx;
+}

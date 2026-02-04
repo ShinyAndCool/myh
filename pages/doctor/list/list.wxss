@@ -1,0 +1,48 @@
+/* pages/doctor/list/list.wxss */
+.doctor-item {
+  border-radius: 20rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+}
+
+.doctor-avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  margin-right: 24rpx;
+  border: 2rpx solid #f0f0f0;
+}
+
+.doctor-info {
+  flex: 1;
+  justify-content: center;
+}
+
+.align-center {
+  align-items: center;
+}
+
+.doctor-name {
+  font-size: 32rpx;
+}
+
+.doctor-title {
+  font-size: 24rpx;
+}
+
+.margin-left-sm {
+  margin-left: 16rpx;
+}
+
+.margin-top-sm {
+  margin-top: 12rpx;
+}
+
+.doctor-goodat {
+  font-size: 24rpx;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}

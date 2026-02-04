@@ -1,0 +1,28 @@
+<!--pages/region/select/select.wxml-->
+<view class="container">
+  <view class="search-section bg-white padding">
+    <view class="search-box flex-center">
+      <input placeholder="输入城市名称" />
+    </view>
+  </view>
+
+  <scroll-view class="region-scroll" scroll-y>
+    <view class="region-item padding bg-white" bindtap="selectRegion" data-region="全部">全部地区</view>
+
+    <view class="section-title padding">热门城市</view>
+    <view class="popular-cities bg-white padding flex">
+      <view wx:for="{{popularCities}}" wx:key="*this" class="city-tag flex-center" bindtap="selectRegion" data-region="{{item}}">
+        {{item}}
+      </view>
+    </view>
+
+    <view wx:for="{{allCities}}" wx:key="letter" class="city-group">
+      <view class="section-title padding">{{item.letter}}</view>
+      <view class="bg-white">
+        <view wx:for="{{item.list}}" wx:for-item="city" wx:key="*this" class="region-item padding border-bottom" bindtap="selectRegion" data-region="{{city}}">
+          {{city}}
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+</view>
